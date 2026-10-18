@@ -58,7 +58,7 @@ async function main() {
     let page1: Page
 
     const showMeds = false
-    const testPage: string | false = false //'fireworks' // set to page name or false to run normally
+    const testPage: string | false = false //'countdown' // set to page name or false to run normally
 
     if (testPage) {
       let page: Page
@@ -70,7 +70,7 @@ async function main() {
           page = createFireworksPage()
           break
         case 'countdown':
-          page = createCountdownPage('Maya\'s B-Day', new Date('2026-04-06T07:00:00-04:00'))
+          page = createCountdownPage(' HALLOWEEN!!', new Date('2026-10-31T07:00:00-04:00'))
           break
         case 'halloween':
           page = createHalloweenPage()
@@ -90,7 +90,7 @@ async function main() {
     }
 
     // @ts-ignore
-    const countdownPage = createCountdownPage(' Kai\'s B\'Day', new Date('2026-04-26T06:00:00-04:00'))
+    const countdownPage = createCountdownPage(' HALLOWEEN!', new Date('2026-10-31T07:00:00-04:00'))
     // @ts-ignore
     const fireworksPage = createFireworksPage()
     // @ts-ignore
@@ -98,8 +98,8 @@ async function main() {
 
     const carousel = new PageCarousel([
       { page: page1, durationSec: 120 },
-      // { page: fireworksPage, durationSec: 15 },
-      { page: halloweenPage, durationSec: 15 },
+      { page: halloweenPage, durationSec: 10 },
+      { page: countdownPage, durationSec: 10 },
     ])
     carousel.start()
 

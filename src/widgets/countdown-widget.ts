@@ -33,8 +33,10 @@ export class CountdownWidget extends Widget {
     const seconds = totalSec % 60
     const pad = (n: number) => String(n).padStart(2, '0')
     const parts = [pad(days), ':', pad(hours), ':', pad(minutes), ':', pad(seconds)]
-    const colors = [0xFF0000, 0xFF8800, 0xFFFF00, 0xFF8800, 0x00FF00, 0xFFFF00, 0x44AAFF]
-
+    
+    const halloweenColors = [0xFF8800, 0xAA44FF, 0x66FF00, 0xAA44FF, 0xFF8800, 0xAA44FF, 0x66FF00]
+    
+    const colors = halloweenColors
     const timerText = parts.join('')
     const timerWidth = this.font.stringWidth(timerText, -1)
     let x = this.origin.x + Math.floor((this.size.width - timerWidth) / 2)
@@ -42,7 +44,7 @@ export class CountdownWidget extends Widget {
 
     this.matrix
       .font(this.font)
-      .fgColor(0xFF88AA)
+      .fgColor(0xFF8800)
       .drawText(this.label, this.origin.x, this.origin.y + 2, -1)
 
     if (totalSec === 0) {
