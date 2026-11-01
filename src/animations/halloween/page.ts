@@ -1,25 +1,11 @@
-import { Page } from '../../pages/page'
-import { HalloweenAnimation, pickAnimation } from './animation'
-import { HalloweenWidget } from './widget'
+import { AnimationPage } from '../../pages/animations'
+import { HALLOWEEN_COLLECTION } from './animation'
 
-export class HalloweenPage extends Page {
-  private previous?: HalloweenAnimation
-  private readonly animationWidget = new HalloweenWidget()
-
-  constructor() {
-    super('halloween')
-    this.addWidget(this.animationWidget, { x: 0, y: 0 })
-  }
-
-  public override activate(): void {
-    const animation = pickAnimation(this.previous)
-    this.previous = animation
-    this.title = `halloween:${animation}`
-    this.animationWidget.restart(animation)
-    super.activate()
-  }
+/** Optional Halloween preset for the shared full-screen animation page. */
+export class HalloweenPage extends AnimationPage {
+  constructor() { super(HALLOWEEN_COLLECTION) }
 }
 
-export function createHalloweenPage(): Page {
+export function createHalloweenPage(): AnimationPage {
   return new HalloweenPage()
 }

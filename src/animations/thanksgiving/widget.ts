@@ -1,22 +1,22 @@
 import { Widget } from '../../widgets/widget'
-import { animationFrame, FRAME_INTERVAL_MS, WIDTH, HEIGHT, HalloweenAnimation } from './animation'
+import { thanksgivingFrame, WIDTH, HEIGHT } from './scene'
 
-export class HalloweenWidget extends Widget {
-  protected override updateIntervalMs = FRAME_INTERVAL_MS
-  private startedAt = 0
+export class ThanksgivingWidget extends Widget {
+  protected override updateIntervalMs = 60
+  private startedAt = Date.now()
 
-  constructor(public animation: HalloweenAnimation = 'porch-pals') {
+  constructor() {
     super({ width: WIDTH, height: HEIGHT })
   }
 
-  public restart(animation: HalloweenAnimation): void {
-    this.animation = animation
+  public override activate(): void {
     this.startedAt = Date.now()
+    super.activate()
   }
 
   public override draw(sync: boolean = true): void {
     if (!this.matrix) { return }
-    const pixels = animationFrame(this.animation, Date.now() - this.startedAt)
+    const pixels = thanksgivingFrame((Date.now() - this.startedAt) / 1000)
     for (let y = 0; y < HEIGHT; y++) {
       for (let x = 0; x < WIDTH; x++) {
         const i = (y * WIDTH + x) * 3

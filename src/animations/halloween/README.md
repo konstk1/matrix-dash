@@ -1,13 +1,13 @@
 # Halloween animations
 
-The dashboard's seasonal slot chooses Porch pals, Moon patrol, or Something brewing randomly on each activation, excluding the previous scene. It keeps the existing rotation: 300 seconds of the main dashboard, then 10 seconds of seasonal animation. There is no automatic seasonal cutoff.
+Halloween is an optional preset of the shared `AnimationPage`. It is not the active dashboard collection; Thanksgiving is selected in `src/index.ts`. The Halloween preset chooses Porch pals, Moon patrol, or Something brewing randomly on each activation, excluding the previous scene.
 
 Everything for these animations lives here:
 
 - `assets/`: original Twemoji PNGs, attribution license, and reviewable 64 × 32 animated GIFs.
 - `generate.py`: reproducibly rasterizes the approved preview scenes at 10 fps (requires Python and Pillow).
 - `frames.ts`: generated, compressed RGB888 frames embedded in the compiled application.
-- `animation.ts`, `widget.ts`, `page.ts`: frame lookup, matrix playback, and random selection.
+- `animation.ts`, `page.ts`: frame lookup, collection definition, and optional Halloween preset. Playback and random selection use the shared full-screen widget and page (see `src/animations/README.md`).
 
 Rebuild artwork with `python3 src/animations/halloween/generate.py`, then run `pnpm build`. Runtime requires no image decoder or Python. The widget paints every pixel, including black, and stops its timer when the page is inactive. Brightness remains controlled by the existing auto dimmer.
 

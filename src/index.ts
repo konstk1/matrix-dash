@@ -6,7 +6,8 @@ import { createAircraftPage } from './pages/aircraft'
 import { createMedsPage } from './pages/meds'
 import { createCountdownPage } from './pages/countdown'
 import { createFireworksPage } from './pages/fireworks'
-import { createHalloweenPage } from './animations/halloween/page'
+import { AnimationPage } from './pages/animations'
+import { THANKSGIVING_COLLECTION } from './animations/thanksgiving/collection'
 import { PageCarousel } from './page-carousel'
 import { BabyTracker } from './services/babytracker'
 import log from './log'
@@ -72,8 +73,9 @@ async function main() {
         case 'countdown':
           page = createCountdownPage(' HALLOWEEN!!', new Date('2026-10-31T07:00:00-04:00'))
           break
-        case 'halloween':
-          page = createHalloweenPage()
+        case 'animations':
+        case 'thanksgiving':
+          page = new AnimationPage(THANKSGIVING_COLLECTION)
           break
         default:
           page = await createAircraftPage()
@@ -94,12 +96,12 @@ async function main() {
     // @ts-ignore
     const fireworksPage = createFireworksPage()
     // @ts-ignore
-    const halloweenPage = createHalloweenPage()
+    const animationPage = new AnimationPage(THANKSGIVING_COLLECTION)
 
     const carousel = new PageCarousel([
       { page: page1, durationSec: 120 },
-      { page: halloweenPage, durationSec: 10 },
-      { page: countdownPage, durationSec: 10 },
+      { page: animationPage, durationSec: 10 },
+      // { page: countdownPage, durationSec: 10 },
     ])
     carousel.start()
 

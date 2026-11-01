@@ -1,3 +1,4 @@
+import { AnimationCollection } from '../animation'
 import { inflateSync } from 'node:zlib'
 import { COMPRESSED_FRAMES, FRAME_COUNT, FRAME_INTERVAL_MS, WIDTH, HEIGHT } from './frames'
 
@@ -23,4 +24,13 @@ export function animationFrame(name: HalloweenAnimation, elapsedMs: number): Buf
   }
   const index = Math.floor(Math.max(0, elapsedMs) / FRAME_INTERVAL_MS) % FRAME_COUNT
   return data.subarray(index * FRAME_BYTES, (index + 1) * FRAME_BYTES)
+}
+
+export const HALLOWEEN_COLLECTION: AnimationCollection = {
+  name: 'halloween',
+  animations: HALLOWEEN_ANIMATIONS.map(name => ({
+    name,
+    frameIntervalMs: FRAME_INTERVAL_MS,
+    frame: elapsedMs => animationFrame(name, elapsedMs),
+  })),
 }
