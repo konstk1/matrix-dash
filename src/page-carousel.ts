@@ -3,7 +3,7 @@ import log from './log'
 
 export type PageConfig = {
   page: Page
-  durationSec: number
+  durationSec: number // 0 means display indefinitely
 }
 
 export class PageCarousel {
@@ -35,6 +35,10 @@ export class PageCarousel {
 
   private scheduleNext(): void {
     const duration = this.pages[this.currentIndex].durationSec
+    if (duration <= 0) {
+      log.verbose(`PageCarousel: showing "${this.currentPage().title}" indefinitely`)
+      return
+    }
     this.timer = setTimeout(() => this.advance(), duration * 1000)
     log.verbose(`PageCarousel: showing "${this.currentPage().title}" for ${duration}s`)
   }

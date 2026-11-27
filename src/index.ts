@@ -99,8 +99,8 @@ async function main() {
     const animationPage = new AnimationPage(THANKSGIVING_COLLECTION)
 
     const carousel = new PageCarousel([
-      { page: page1, durationSec: 120 },
-      { page: animationPage, durationSec: 10 },
+      { page: page1, durationSec: 0 },
+      // { page: animationPage, durationSec: 20 },
       // { page: countdownPage, durationSec: 10 },
     ])
     carousel.start()
